@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Contato</title>
+	<style>
+		body { font-family: Arial, sans-serif; margin: 40px; background: #ffe4fa; }
+		header { background: linear-gradient(90deg, #c084fc 0%, #fbb6ce 100%); color: #fff; padding: 20px 0; text-align: center; border-radius: 12px; box-shadow: 0 2px 8px #c084fc33; }
+		main { margin-top: 30px; max-width: 500px; margin-left: auto; margin-right: auto; background: #fff0fa; padding: 30px; border-radius: 12px; box-shadow: 0 2px 8px #c084fc33; }
+		form { display: flex; flex-direction: column; gap: 15px; }
+		label { font-weight: bold; color: #a21caf; }
+		input, textarea { padding: 10px; border: 1px solid #c084fc; border-radius: 4px; font-size: 1em; background: #f9f0ff; }
+		button { background: #c084fc; color: #fff; border: none; padding: 12px; border-radius: 4px; font-size: 1em; cursor: pointer; transition: background 0.2s; font-weight: bold; }
+		button:hover { background: #f472b6; }
+	</style>
+</head>
+<body>
+	<header>
+		<h1>Contato</h1>
+	</header>
+	<main>
+		<form id="form-contato" action="#" method="post">
+			<label for="nome">Nome:</label>
+			<input type="text" id="nome" name="nome" required>
+
+			<label for="email">E-mail:</label>
+			<input type="email" id="email" name="email" required>
+
+			<label for="mensagem">Mensagem:</label>
+			<textarea id="mensagem" name="mensagem" rows="5" required></textarea>
+
+			<button type="submit">Enviar</button>
+		</form>
+	</main>
+</body>
+<script>
+const form = document.getElementById('form-contato');
+form.addEventListener('submit', function(e) {
+	e.preventDefault();
+	showHearts();
+	form.reset();
+});
+
+function showHearts() {
+	const heartColors = ['#f472b6', '#c084fc', '#fbb6ce', '#a21caf', '#fff0fa'];
+	const formRect = form.getBoundingClientRect();
+	const startX = formRect.left + formRect.width/2;
+	const startY = formRect.top + window.scrollY + formRect.height/2;
+	for (let i = 0; i < 18; i++) {
+		const heart = document.createElement('div');
+		heart.textContent = '💖';
+		heart.style.position = 'fixed';
+		heart.style.left = (startX + (Math.random()-0.5)*120) + 'px';
+		heart.style.top = (startY + (Math.random()-0.5)*30) + 'px';
+		heart.style.fontSize = (2.2 + Math.random()*1.5) + 'rem';
+		heart.style.opacity = '0.85';
+		heart.style.zIndex = 9999;
+		heart.style.pointerEvents = 'none';
+		heart.style.transition = 'transform 1.5s, opacity 1.5s';
+		heart.style.color = heartColors[Math.floor(Math.random()*heartColors.length)];
+		document.body.appendChild(heart);
+		setTimeout(() => {
+			heart.style.transform = `translateY(-${120+Math.random()*100}px) scale(${0.7+Math.random()*0.7})`;
+			heart.style.opacity = '0';
+		}, 10);
+		setTimeout(() => heart.remove(), 1600);
+	}
+}
+</script>
+</html>

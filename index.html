@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Página de Exemplo</title>
+		<style>
+	   .msg-gato {
+		   display: none;
+		   text-align: center;
+		   font-size: 1.2em;
+		   color: #a21caf;
+		   margin-bottom: 10px;
+		   animation: fadeIn 0.7s;
+	   }
+	   @keyframes fadeIn {
+		   from { opacity: 0; }
+		   to { opacity: 1; }
+	   }
+		body { font-family: Arial, sans-serif; margin: 40px; background: #ffe4fa; }
+		header { background: linear-gradient(90deg, #c084fc 0%, #fbb6ce 100%); color: #fff; padding: 20px 0; text-align: center; border-radius: 12px; box-shadow: 0 2px 8px #c084fc33; }
+		main { margin-top: 30px; }
+		.gatinhos { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; margin: 30px 0; font-size: 4rem; }
+		.gatinhos span { transition: transform 0.3s, filter 0.3s; cursor: pointer; user-select: none; }
+		.gatinhos span:hover { transform: scale(1.2) rotate(-10deg); filter: brightness(1.2) drop-shadow(0 2px 8px #fbb6ce); }
+		a { color: #c084fc; text-decoration: none; margin-right: 15px; font-weight: bold; transition: color 0.2s; }
+		a:hover { color: #f472b6; text-decoration: underline; }
+	</style>
+</head>
+<body>
+	<header>
+		<h1>Bem-vindo à Minha Página</h1>
+		<h2 style="font-weight: 400; margin-top: 10px; color: #a21caf;">Um cantinho fofo para quem ama gatinhos 🐾</h2>
+	</header>
+	   <main>
+		   <div id="msg-gato" class="msg-gato"></div>
+		   <p>
+			   Esta é uma página de exemplo criada para demonstrar um cabeçalho e um parágrafo de introdução.<br>
+			   Confira os links abaixo para saber mais:
+		   </p>
+		   <div class="gatinhos">
+			   <span role="img" aria-label="Gatinho" data-msg="Miau! Eu adoro carinho.">🐱</span>
+			   <span role="img" aria-label="Gatinho" data-msg="Prrr... Vamos brincar?">😺</span>
+			   <span role="img" aria-label="Gatinho" data-msg="Ronronando de felicidade!">😻</span>
+		   </div>
+		   <a href="sobre.html">Sobre esta página</a>
+		   <a href="contato.html">Contato</a>
+	   </main>
+	<footer style="margin-top: 40px; text-align: center; color: #a21caf; font-size: 1.1em; opacity: 0.85;">
+		Feito com carinho e muitos gatinhos! 😸
+	</footer>
+</body>
+<script>
+// Mensagem ao clicar nos gatinhos
+const gatinhos = document.querySelectorAll('.gatinhos span');
+const msgDiv = document.getElementById('msg-gato');
+const confeteColors = ['#c084fc', '#fbb6ce', '#a21caf', '#f472b6', '#fff0fa'];
+
+function showMsg(msg) {
+	msgDiv.textContent = msg;
+	msgDiv.style.display = 'block';
+	msgDiv.style.animation = 'fadeIn 0.7s';
+	setTimeout(() => { msgDiv.style.display = 'none'; }, 1800);
+}
+
+function createConfetti(x, y) {
+	for (let i = 0; i < 18; i++) {
+		const conf = document.createElement('div');
+		conf.style.position = 'fixed';
+		conf.style.left = x + 'px';
+		conf.style.top = y + 'px';
+		conf.style.width = '10px';
+		conf.style.height = '10px';
+		conf.style.background = confeteColors[Math.floor(Math.random()*confeteColors.length)];
+		conf.style.borderRadius = '50%';
+		conf.style.opacity = '0.8';
+		conf.style.zIndex = 9999;
+		conf.style.pointerEvents = 'none';
+		conf.style.transition = 'transform 1.2s, opacity 1.2s';
+		document.body.appendChild(conf);
+		setTimeout(() => {
+			conf.style.transform = `translate(${(Math.random()-0.5)*200}px, ${80+Math.random()*120}px) scale(${0.5+Math.random()})`;
+			conf.style.opacity = '0';
+		}, 10);
+		setTimeout(() => conf.remove(), 1300);
+	}
+}
+
+gatinhos.forEach(g => {
+	g.addEventListener('click', e => {
+		showMsg(g.getAttribute('data-msg'));
+		const rect = g.getBoundingClientRect();
+		createConfetti(rect.left + rect.width/2, rect.top + rect.height/2 + window.scrollY);
+	});
+});
+</script>
+</html>
